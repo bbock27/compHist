@@ -250,6 +250,13 @@ def main():
     say("  Holm-adjusted p (9 headline outcomes): " +
         ", ".join(f"{r.outcome} {r.p_holm:.3f}" for _, r in g[hl].iterrows()))
     allg.append(g)
+    # the coding check described in the technical paper: "don't know" and "not ascertained" pooled
+    gp = gaps(s, d, "race2", "black", "white", ["dk_or_na_times_ahead"]).iloc[0]
+    na = d.times_next_12_months == "not ascertained"
+    say(f"  Coding check, 'don't know' OR 'not ascertained' on times ahead: black {gp.pct_black:.1f}, "
+        f"white {gp.pct_white:.1f}, diff {gp.diff_pts:+.1f}, p = {gp.p:.4f}",
+        f"  'Not ascertained' on times ahead, all units: {100 * np.average(na, weights=d.weight):.1f}% weighted, "
+        f"{100 * na.mean():.1f}% unweighted")
     for band in ["under $2,000", "$2,000-3,999"]:
         gb = gaps(s, d, "race2", "black", "white", OUTCOMES, where=svy.col("inc3") == band,
                   mask=d.inc3 == band, label=band)
