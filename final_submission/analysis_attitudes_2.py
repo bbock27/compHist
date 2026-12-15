@@ -6,10 +6,11 @@ Supporting analyses for the attitudes paper (run after analysis_attitudes.py).
 Same data preparation and svy design as analysis_attitudes.py.
 """
 import warnings
+import scf_survey
 import numpy as np
 import pandas as pd
 import svy
-from analysis_attitudes import prepare, gaps, show, say, REPORT, OUT, ind
+from analysis_attitudes import prepare, gaps, holm, show, say, REPORT, OUT, ind
 from scf_survey import _sample
 
 warnings.filterwarnings("ignore")
@@ -146,6 +147,91 @@ def main():
         v = (d.groupby(var).weight.sum() / d.weight.sum() * 100).round(1).sort_values(ascending=False)
         say(f"  {var}: " + "; ".join(f"{k} {x}" for k, x in v.items()))
     say(f"  interview dates: " + "; ".join(f"{k} {x}" for k, x in d.interview_date.value_counts().items()))
+
+    say("", "16. WOMEN HEADS BY OWN OCCUPATION; SPOUSES BY NUMBER OF INCOME RECEIVERS; MALE-HEADED SHARES")
+    fh = d.sex2 == "female"
+    d["fh_work"] = d.occupation_group.map({"students, housewives, protective service": "housewife or student",
+        "white collar (clerical and sales)": "clerical or sales", "unskilled": "unskilled",
+        "skilled or semi-skilled": "skilled or semi-skilled"}).where(fh)
+    ok = (d.married == "married") & (d.sex2 == "male") & d.sex_respondent.isin(["male", "female"]) & (d.income_receivers != "not ascertained")
+    d["earn"] = (d.sex_respondent.astype(str) + " answering, " + np.where(d.income_receivers == "one", "one receiver", "two or more")).where(ok & (d.income_receivers != "none"))
+    s = _sample(d, "weight")
+    for g in ["fh_work", "earn"]:
+        for y in ["good_times_ahead", "dk_times_ahead", "very_insecure"]:
+            t = by(s, d, y, g)
+            say(f"  {y}: " + "; ".join(f"{l}: {p:.1f} ({e:.1f}) n={n}" for l, p, e, n in zip(t.level, t.pct, t.se, t.n)))
+    for name, col in [("good times", d.good_times_ahead), ("plans durable", d.plans_durable), ("don't know", d.dk_times_ahead), ("very insecure", d.very_insecure)]:
+        m = col.notna() & d.sex2.notna()
+        share = np.average((d.sex2[m & (col == 1)] == "male"), weights=d.weight[m & (col == 1)])
+        say(f"  male-headed share of those answering '{name}': {100 * share:.0f}%")
+    say(f"  male-headed share of all units: {100 * np.average(d.sex2[d.sex2.notna()] == 'male', weights=d.weight[d.sex2.notna()]):.0f}%")
+
+    say("", "17. LIQUID ASSET SHARES BY SEX OF HEAD; DURABLE PLANS BY OUTLOOK")
+    for name, hit in [("no liquid assets", d.liquid_assets <= 0), ("$500 or more", d.liquid_assets >= 500)]:
+        d["_i"] = hit.astype(float).where(d.liquid_assets.notna())
+        t = by(_sample(d, "weight"), d, "_i", "sex2")
+        say(f"  {name}: " + "; ".join(f"{l} head: {p:.1f} ({e:.1f}) n={n}" for l, p, e, n in zip(t.level, t.pct, t.se, t.n)))
+    t = by(_sample(d, "weight"), d, "plans_durable", "good_times_ahead")
+    say("  plans a durable purchase, by expects good times (1 = yes): " + "; ".join(f"{l}: {p:.1f} ({e:.1f}) n={n}" for l, p, e, n in zip(t.level, t.pct, t.se, t.n)))
+
+    say("", "18. CHECKS ON THE ASSUMPTIONS")
+    keep = ["good_times_ahead", "dk_times_ahead", "very_insecure", "worse_off"]
+
+    say("  a. 'not ascertained' on times ahead, weighted %, by sex of head and by who answered in male-headed units")
+    d["na_times"] = (d.times_next_12_months == "not ascertained").astype(float)
+    for g in ["sex2", "resp_in_male_headed"]:
+        t = by(_sample(d, "weight"), d, "na_times", g)
+        say(f"     {g}: " + "; ".join(f"{l}: {p:.1f} ({e:.1f})" for l, p, e in zip(t.level, t.pct, t.se)))
+
+    say("  b. outlook among those who gave an opinion ('don't know' removed)")
+    d["good_of_opinion"] = d.good_times_ahead.where(d.dk_times_ahead == 0)
+    d["bad_of_opinion"] = d.bad_times_ahead.where(d.dk_times_ahead == 0)
+    for g in ["sex2", "resp_in_male_headed"]:
+        for r in gaps(_sample(d, "weight"), d, g, "female", "male", ["good_of_opinion", "bad_of_opinion"]).itertuples():
+            say(f"     {g} {r.outcome}: {r.pct_female:.1f} vs {r.pct_male:.1f}, diff {r.diff_pts:+.1f} [{r.ci_low:+.1f}, {r.ci_high:+.1f}] p={r.p:.4f}")
+
+    say("  c. without survey weights (unweighted %, female head minus male head)")
+    for y in keep:
+        u = d[d.sex2.isin(["female", "male"])].groupby("sex2")[y].mean() * 100
+        say(f"     {y}: {u['female']:.1f} vs {u['male']:.1f}, diff {u['female'] - u['male']:+.1f}")
+
+    scf_survey.CLUSTERED = True
+    sc = _sample(d, "weight")
+    say("  d. sampling areas as clusters: woman minus man answering, male-headed units; liquid assets = none")
+    for r in gaps(sc, d, "resp_in_male_headed", "female", "male", keep).itertuples():
+        say(f"     answered {r.outcome}: diff {r.diff_pts:+.1f} SE {r.se_diff:.1f} p={r.p:.4f}")
+    d["sex_noliq"] = d.sex2.where(d.liquid_assets <= 0)
+    for r in gaps(_sample(d, "weight"), d, "sex_noliq", "female", "male", ["very_insecure"]).itertuples():
+        say(f"     no liquid assets {r.outcome}: diff {r.diff_pts:+.1f} SE {r.se_diff:.1f} p={r.p:.4f}")
+    scf_survey.CLUSTERED = False
+
+    say("  e. Holm correction within each respondent comparison (four measures)")
+    for col in ["resp_in_male_headed", "head_self_answered"]:
+        g = gaps(_sample(d, "weight"), d, col, "female", "male", keep)
+        say(f"     {col}: " + "; ".join(f"{o} adjusted p={p:.4f}" for o, p in zip(g.outcome, holm(g.p))))
+
+    say("  f. small-group comparisons (design-based tests)")
+    d["cl_hw"] = d.fh_work.where(d.fh_work.isin(["clerical or sales", "housewife or student"]))
+    d["cl_un"] = d.fh_work.where(d.fh_work.isin(["clerical or sales", "unskilled"]))
+    d["wife_earn"] = d.earn.map({"female answering, one receiver": "one", "female answering, two or more": "two or more"})
+    for col, a, b in [("cl_hw", "housewife or student", "clerical or sales"), ("cl_un", "unskilled", "clerical or sales"),
+                      ("wife_earn", "two or more", "one")]:
+        for r in gaps(_sample(d, "weight"), d, col, a, b, ["dk_times_ahead", "very_insecure"]).itertuples():
+            say(f"     {a} minus {b}, {r.outcome}: {r.diff_pts:+.1f} [{r.ci_low:+.1f}, {r.ci_high:+.1f}] p={r.p:.4f}")
+
+    say("  g. logistic models: rarest outcome count among the four modelled")
+    for y in ["good_times_ahead", "any_dk", "very_insecure", "fed_optimist"]:
+        v = d[y].dropna()
+        say(f"     {y}: {int(min(v.sum(), len(v) - v.sum()))} of {len(v)}")
+
+    say("", "19. LIVING ARRANGEMENTS: women heads against male heads, primary and secondary units")
+    d["arr"] = np.where(d.su_composition.astype(str).str.startswith("secondary"), "secondary", "primary")
+    for a in ["primary", "secondary"]:
+        d["_sx"] = d.sex2.where(d.arr == a)
+        for r in gaps(_sample(d, "weight"), d, "_sx", "female", "male", ["good_times_ahead"]).itertuples():
+            say(f"  {a} units, expects good times: {r.pct_female:.1f} vs {r.pct_male:.1f}, diff {r.diff_pts:+.1f} [{r.ci_low:+.1f}, {r.ci_high:+.1f}] p={r.p:.4f}")
+    m = (d.good_times_ahead == 1) & d.sex_respondent.isin(["male", "female"])
+    say(f"  share of 'good times' answers given by a man: {100 * np.average(d.sex_respondent[m] == 'male', weights=d.weight[m]):.0f}%")
     open(f"{OUT}/report_2.txt", "w").write("\n".join(REPORT) + "\n")
 
 

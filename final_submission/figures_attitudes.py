@@ -137,20 +137,15 @@ fig.subplots_adjust(left=0.40, right=0.95, top=0.80, bottom=0.14)
 y = np.arange(len(outs))[::-1]
 ax.axvline(1, color=LIGHT_GRAY, linestyle="--", zorder=1)
 ax.text(1.03, len(outs) - 0.35, "1 = same odds as the comparison group", fontsize=10, color=GRAY, va="center")
-for term, c, dy, lab in (("female", ORANGE, 0.16, "Female head (vs male head)"), ("black", BLK_C, -0.16, "Black (vs white)")):
-    for i, o in enumerate(outs):
-        r = m[(m.outcome == o) & (m.term == term)].iloc[0]
-        ax.plot([r.or_low, r.or_high], [y[i] + dy] * 2, color=c, linewidth=1.5, zorder=2)
-        ax.scatter([r.odds_ratio], [y[i] + dy], s=110, zorder=3, linewidths=2,
-                   facecolors=c if r.p < 0.05 else "white", edgecolors=c)
-        if i == 0 and term == "female":   # label above its dot, clear of the reference line
-            ax.text(r.odds_ratio, y[i] + dy + 0.2, lab, color=c, fontsize=10, fontweight="bold", ha="center", va="bottom")
-        elif i == 0:
-            ax.text(r.or_high * 1.06, y[i] + dy, lab, color=c, fontsize=10, fontweight="bold", va="center")
+for i, o in enumerate(outs):
+    r = m[(m.outcome == o) & (m.term == "female")].iloc[0]
+    ax.plot([r.or_low, r.or_high], [y[i]] * 2, color=ORANGE, linewidth=1.5, zorder=2)
+    ax.scatter([r.odds_ratio], [y[i]], s=110, zorder=3, linewidths=2,
+               facecolors=ORANGE if r.p < 0.05 else "white", edgecolors=ORANGE)
 ax.set_xscale("log"); ax.set_xlim(0.28, 5.4); ax.set_xticks([0.33, 0.5, 1, 2, 3, 5]); ax.set_xticklabels(["0.33", "0.5", "1", "2", "3", "5"])
 ax.minorticks_off(); ax.set_yticks(y); ax.set_yticklabels([LAB[o] for o in outs]); ax.set_ylim(-0.6, len(outs) - 0.1)
 clean_axes(ax)
-chart_titles(fig, "Odds of each answer for female-headed and for black spending units, with controls (early 1950)",
+chart_titles(fig, "Odds of each answer for female-headed relative to male-headed units, with controls (early 1950)",
              "Odds ratio (log scale)")
 save(fig, "fig4_odds_ratios.png")
 
