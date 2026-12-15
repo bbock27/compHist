@@ -96,12 +96,10 @@ def main():
         say(f"  {title} ({var}); no codable reason: female {blank[0]:.0f}%, male {blank[1]:.0f}%; n with reason = {n}")
         say(tab.to_string())
         tab.to_csv(f"{OUT}/12_reasons_{var}.csv")
-    tab, n = dist(s, d, "times_next_reason_1", "race2", drop=blanks); say("  why times will be good or bad, by race"); say(tab.to_string())
-    tab, n = dist(s, d, "fin_change_reason_1", "race2", drop=blanks); say("  why better or worse off, by race"); say(tab.to_string())
 
     say("", "13. PROFILES (weighted)")
     rows = []
-    for g in ["sex2", "race2"]:
+    for g in ["sex2"]:
         for lv in d[g].dropna().unique():
             w = svy.col(g) == lv
             sub = d[d[g] == lv]
@@ -119,7 +117,7 @@ def main():
             rows.append(r)
             say("  " + "; ".join(f"{k}={v:.0f}" if isinstance(v, (int, float, np.floating)) else f"{k}={v}" for k, v in r.items()))
     pd.DataFrame(rows).to_csv(f"{OUT}/13_profiles.csv", index=False)
-    for g in ["sex2", "race2"]:
+    for g in ["sex2"]:
         tab, n = dist(s, d, "occupation_group", g, top=12); say(f"  occupation group by {g} (%)"); say(tab.to_string())
 
     say("", "14. TWO FINDINGS FOR THE WHOLE SAMPLE")

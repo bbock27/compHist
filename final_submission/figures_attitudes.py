@@ -1,7 +1,7 @@
 """
 Figures for the attitudes paper.  Run after analysis_attitudes.py and analysis_attitudes_2.py.
 
-    python3 figures_attitudes.py    # -> output/attitudes/fig1..fig6 .png
+    python3 figures_attitudes.py    # -> output/attitudes/fig1, 2, 4, 5 .png
 
 Every mark is a weighted percentage from svy; the thin line through it is the 95% range
 (estimate +/- 1.96 SE).  Formatting follows the Assignment 4 figures: bold descriptive title,
@@ -18,7 +18,6 @@ O = "output/attitudes"
 BLACK = "black"                              # text only
 MALE_C, ORANGE, DARK_BLUE = "#3D405B", "#E07A5F", "#3A9188"   # men, women heading a unit, wives answering
 GRAY, LIGHT_GRAY = "#7f7f7f", "#c8c8c8"
-WHITE_C, BLK_C = "#E9A03B", "#6A4C93"       # race categories
 SOURCE = "Source: 1950 Survey of Consumer Finances (ICPSR 3612), author's calculations."
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
@@ -123,12 +122,6 @@ pair(pd.read_csv(f"{O}/3_sex_gaps.csv"),
      "female", "male", ORANGE, MALE_C, "Female head", "Male head",
      "Attitudes of spending units headed by women and by men (early 1950)", UNITS, "fig2_sex_of_head.png", xmax=60)
 
-# Figure 3: race
-pair(pd.read_csv(f"{O}/2_race_gaps.csv"),
-     ["worse_off", "better_off", "dk_own_income", "very_insecure", "prices_will_fall", "good_times_ahead", "dk_times_ahead", "plans_durable"],
-     "black", "white", BLK_C, WHITE_C, "Black", "White",
-     "Attitudes of black and white spending units (early 1950)", UNITS, "fig3_race.png", xmax=70)
-
 # Figure 4: odds ratios with controls
 m = pd.read_csv(f"{O}/4_models.csv"); m = m[m.model.str.startswith("M2")]
 outs = ["good_times_ahead", "fed_optimist", "any_dk", "dk_times_ahead", "very_insecure", "insecure", "worse_off", "plans_durable"]
@@ -168,23 +161,4 @@ chart_titles(fig, "Share feeling \"very insecure\" by liquid assets and sex of h
              "% of spending units")
 save(fig, "fig5_insecurity_liquid_assets.png")
 
-# Figure 6: whose answers made up each group
-t = pd.read_csv(f"{O}/5_composition.csv"); base = t.pct_white_male.iloc[0]; t = t.iloc[1:].sort_values("pct_white_male")
-short = {"optimists (good times + income holds/rises)": "Good times ahead and income to hold or rise", "expect good times": "Expect good times",
-         "better off than a year ago": "Better off than a year ago", "plan a durable purchase": "Plan to buy a durable good",
-         "don't know about times ahead": "\"Don't know\" about times ahead", "very insecure": "Very insecure", "worse off": "Worse off than a year ago"}
-fig, ax = plt.subplots(figsize=(11, 6))
-fig.subplots_adjust(left=0.36, right=0.93, top=0.80, bottom=0.14)
-y = np.arange(len(t))
-ax.axvline(base, color=LIGHT_GRAY, linestyle="--", zorder=1)
-ax.text(base - 0.4, len(t) - 0.45, f"All spending units: {base:.0f}%", color=GRAY, fontsize=10, ha="right", va="center")
-for yi, (_, r) in zip(y, t.iterrows()):
-    c = MALE_C   # one colour: every dot is the same group (white, male-headed units)
-    dot(ax, r.pct_white_male, yi, r.se, c)
-    ax.text(r.pct_white_male + 1.96 * r.se + 0.5, yi, f"{r.pct_white_male:.0f}%", va="center", fontsize=10, color=c)
-ax.set_yticks(y); ax.set_yticklabels([short[g] for g in t.group]); ax.set_ylim(-0.6, len(t) - 0.1); pct_axis(ax, 55, 95)
-clean_axes(ax)
-chart_titles(fig, "Share of each answer that came from white, male-headed spending units (early 1950)",
-             "% of spending units")
-save(fig, "fig6_composition.png")
 print("figures written to", O)
