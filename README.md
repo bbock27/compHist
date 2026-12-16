@@ -6,7 +6,7 @@ AS.100.145, Introduction to Computational History.
 
 - `Optimistic_Consumer_essay.docx`: the historical paper.
 - `Technical_Paper.docx`: the technical paper.
-- `Optimistic_Consumer_papers.docx`: both papers in one file.
+- `final_submission/`: the submitted version, with PDFs of both papers, the raw data, the code and its own README.
 
 ## Data
 
