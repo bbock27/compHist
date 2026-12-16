@@ -70,34 +70,10 @@ higher income: business, farm, professional profits     1.9   4.6
 increased expenses                                      6.6   4.2
 higher income: steadier work, overtime                  4.2   4.2
 higher prices                                           3.7   3.8
-  why times will be good or bad, by race
-level                                    black  white
-answer                                               
-employment                                37.1   19.5
-labor-management relations                11.2   15.5
-politics or government                     6.8   11.7
-business conditions, general               2.4   10.0
-purchasing power                           7.3    8.7
-demand situation (not purchasing power)    2.4    6.0
-war                                        4.9    5.5
-supply situation                           0.5    4.3
-  why better or worse off, by race
-level                                                black  white
-answer                                                           
-higher income: raise or promotion                     17.4   20.6
-lower income: business, farm, professional profits     9.2   10.6
-lower income: unsteady work, unemployment, strike     27.9   13.6
-greater savings, house bought, bills paid              3.0    8.9
-higher income: business, farm, professional profits    3.3    4.2
-increased expenses                                     2.5    4.8
-higher income: steadier work, overtime                 2.7    4.3
-higher prices                                          4.5    3.8
 
 13. PROFILES (weighted)
   group=male; n=2905; median_income_1949=3000; mean_income_1949=3575; median_liquid_assets=260; pct_no_liquid_assets=30; pct_65_plus=10; pct_under_35=33; pct_not_married=16; pct_children=0; pct_metro=30; pct_secondary_unit=13; pct_income_under_2000=27; pct_retired_or_not_working=16
   group=female; n=606; median_income_1949=1560; mean_income_1949=1939; median_liquid_assets=200; pct_no_liquid_assets=33; pct_65_plus=17; pct_under_35=34; pct_not_married=95; pct_children=0; pct_metro=32; pct_secondary_unit=38; pct_income_under_2000=63; pct_retired_or_not_working=34
-  group=white; n=3299; median_income_1949=2822; mean_income_1949=3386; median_liquid_assets=300; pct_no_liquid_assets=27; pct_65_plus=12; pct_under_35=34; pct_not_married=30; pct_children=0; pct_metro=30; pct_secondary_unit=18; pct_income_under_2000=31; pct_retired_or_not_working=19
-  group=black; n=185; median_income_1949=1560; mean_income_1949=1948; median_liquid_assets=0; pct_no_liquid_assets=71; pct_65_plus=11; pct_under_35=32; pct_not_married=36; pct_children=0; pct_metro=31; pct_secondary_unit=12; pct_income_under_2000=60; pct_retired_or_not_working=26
   occupation group by sex2 (%)
 level                                     female  male
 answer                                                
@@ -113,21 +89,6 @@ retired                                      3.3   5.5
 managers and officials                       1.4   4.4
 farm laborers                                0.0   0.7
 not ascertained                              0.3   0.4
-  occupation group by race2 (%)
-level                                     black  white
-answer                                                
-skilled or semi-skilled                    14.4   28.5
-white collar (clerical and sales)           2.9   14.0
-farm operators                              8.4    9.6
-unskilled                                  41.2    8.8
-self-employed businessmen and artisans      3.5    8.5
-professional and semi-professional          2.0    6.8
-students, housewives, protective service    6.0    7.6
-unemployed                                 16.0    5.8
-retired                                     3.7    5.2
-managers and officials                      0.7    4.1
-farm laborers                               1.2    0.5
-not ascertained                             0.0    0.4
 
 14. TWO FINDINGS FOR THE WHOLE SAMPLE
   worse off, by change in annual income 1948-49: about the same: 27.7 (1.5) n=1004; don't know: 26.1 (14.0) n=14; much larger in 1949 (+25% or more): 27.0 (2.1) n=539; much smaller (-25% or more): 68.6 (2.7) n=358; not ascertained: 37.7 (3.7) n=207; somewhat larger (+5 to 24%): 20.7 (1.5) n=820; somewhat smaller (-5 to 24%): 50.4 (2.3) n=535
@@ -153,3 +114,147 @@ not ascertained                             0.0    0.4
   durable_prices_expected: will go down somewhat 55.0; stay about the same 21.7; undecided, don't know 11.4; will go up somewhat 6.9; will go down a lot 2.2; not ascertained 2.0; 'I hope they will come down' 0.4; will go up a lot (11% or more) 0.2; 0 0.1
   job_chances: inapplicable (self-employed, not working) 27.0; same pay: could probably get 17.3; same pay: would be difficult 17.2; same pay: impossible 10.7; same pay: absolutely sure 9.9; farm schedule 9.4; not ascertained 2.3; less pay: would be difficult 1.8; don't know 1.7; less pay: could probably get 1.2; less pay: absolutely sure 0.7; less pay: impossible 0.6; in a depression: impossible 0.2; in a depression: difficult 0.1; in a depression: absolutely sure 0.0
   interview dates: January 16-31 1090; February 1-14 891; February 15-28 797; January 1-15, 1950 641; March 1 or later 80; not ascertained 13
+
+16. WOMEN HEADS BY OWN OCCUPATION; SPOUSES BY NUMBER OF INCOME RECEIVERS; MALE-HEADED SHARES
+  good_times_ahead: clerical or sales: 34.6 (4.2) n=150; housewife or student: 24.7 (4.2) n=127; skilled or semi-skilled: 29.0 (7.1) n=45; unskilled: 26.9 (6.0) n=65
+  dk_times_ahead: clerical or sales: 22.0 (3.6) n=150; housewife or student: 41.3 (4.8) n=127; skilled or semi-skilled: 45.4 (7.9) n=45; unskilled: 45.4 (6.8) n=65
+  very_insecure: clerical or sales: 7.5 (2.3) n=165; housewife or student: 27.6 (4.2) n=138; skilled or semi-skilled: 28.1 (7.0) n=47; unskilled: 23.2 (5.4) n=72
+  good_times_ahead: female answering, one receiver: 39.6 (3.2) n=266; female answering, two or more: 35.3 (4.2) n=151; male answering, one receiver: 44.1 (1.5) n=1364; male answering, two or more: 49.3 (2.4) n=501
+  dk_times_ahead: female answering, one receiver: 22.4 (2.8) n=266; female answering, two or more: 30.3 (4.1) n=151; male answering, one receiver: 17.2 (1.1) n=1364; male answering, two or more: 17.6 (1.8) n=501
+  very_insecure: female answering, one receiver: 14.6 (2.3) n=290; female answering, two or more: 13.0 (2.8) n=162; male answering, one receiver: 10.9 (0.9) n=1437; male answering, two or more: 13.0 (1.6) n=531
+  male-headed share of those answering 'good times': 88%
+  male-headed share of those answering 'plans durable': 90%
+  male-headed share of those answering 'don't know': 74%
+  male-headed share of those answering 'very insecure': 73%
+  male-headed share of all units: 82%
+
+17. LIQUID ASSET SHARES BY SEX OF HEAD; DURABLE PLANS BY OUTLOOK
+  no liquid assets: female head: 32.6 (2.1) n=605; male head: 30.3 (1.0) n=2903
+  $500 or more: female head: 42.0 (2.2) n=605; male head: 41.9 (1.0) n=2903
+  plans a durable purchase, by expects good times (1 = yes): 0.0: 20.2 (1.0) n=1801; 1.0: 31.3 (1.3) n=1414
+
+18. CHECKS ON THE ASSUMPTIONS
+  a. 'not ascertained' on times ahead, weighted %, by sex of head and by who answered in male-headed units
+     sex2: female: 12.4 (1.5); male: 7.9 (0.5)
+     resp_in_male_headed: female: 9.3 (1.5); male: 7.6 (0.6)
+  b. outlook among those who gave an opinion ('don't know' removed)
+     sex2 good_of_opinion: 45.2 vs 56.4, diff -11.2 [-17.3, -5.2] p=0.0003
+     sex2 bad_of_opinion: 34.3 vs 22.5, diff +11.8 [+6.0, +17.5] p=0.0001
+     resp_in_male_headed good_of_opinion: 50.6 vs 57.4, diff -6.9 [-13.2, -0.5] p=0.0357
+     resp_in_male_headed bad_of_opinion: 24.9 vs 22.1, diff +2.8 [-2.7, +8.3] p=0.3224
+  c. without survey weights (unweighted %, female head minus male head)
+     good_times_ahead: 31.1 vs 46.5, diff -15.4
+     dk_times_ahead: 31.7 vs 18.3, diff +13.4
+     very_insecure: 18.2 vs 10.1, diff +8.1
+     worse_off: 34.9 vs 33.6, diff +1.2
+  d. sampling areas as clusters: woman minus man answering, male-headed units; liquid assets = none
+     answered good_times_ahead: diff -9.8 SE 2.7 p=0.0005
+     answered dk_times_ahead: diff +8.2 SE 2.3 p=0.0007
+     answered very_insecure: diff +3.7 SE 2.2 p=0.0922
+     answered worse_off: diff -2.6 SE 2.7 p=0.3472
+     no liquid assets very_insecure: diff +13.8 SE 4.4 p=0.0024
+  e. Holm correction within each respondent comparison (four measures)
+     resp_in_male_headed: good_times_ahead adjusted p=0.0016; dk_times_ahead adjusted p=0.0029; very_insecure adjusted p=0.1012; worse_off adjusted p=0.3120
+     head_self_answered: good_times_ahead adjusted p=0.0000; dk_times_ahead adjusted p=0.0000; very_insecure adjusted p=0.0000; worse_off adjusted p=0.7048
+  f. small-group comparisons (design-based tests)
+     housewife or student minus clerical or sales, dk_times_ahead: +19.3 [+7.6, +31.1] p=0.0014
+     housewife or student minus clerical or sales, very_insecure: +20.1 [+10.7, +29.5] p=0.0000
+     unskilled minus clerical or sales, dk_times_ahead: +23.5 [+8.3, +38.6] p=0.0027
+     unskilled minus clerical or sales, very_insecure: +15.7 [+4.1, +27.2] p=0.0083
+     two or more minus one, dk_times_ahead: +7.9 [-1.8, +17.6] p=0.1120
+     two or more minus one, very_insecure: -1.6 [-8.7, +5.5] p=0.6623
+  g. logistic models: rarest outcome count among the four modelled
+     good_times_ahead: 1414 of 3216
+     any_dk: 735 of 3068
+     very_insecure: 393 of 3420
+     fed_optimist: 911 of 2796
+
+19. LIVING ARRANGEMENTS: women heads against male heads, primary and secondary units
+  primary units, expects good times: 27.0 vs 43.9, diff -17.0 [-22.5, -11.4] p=0.0000
+  secondary units, expects good times: 36.7 vs 57.9, diff -21.3 [-30.9, -11.6] p=0.0000
+  share of 'good times' answers given by a man: 76%
+  share of all answers given by a man (baseline for the line above): 69%
+
+20. UNMARRIED HEADS: women heads against unmarried male heads
+  worse_off: 35.2 vs 30.5, diff +4.7 [-1.8, +11.2] Holm p=0.1560
+  better_off: 27.2 vs 36.4, diff -9.2 [-15.6, -2.7] Holm p=0.0108
+  very_insecure: 17.7 vs 6.9, diff +10.9 [+6.4, +15.3] Holm p=0.0000
+  good_times_ahead: 30.7 vs 55.4, diff -24.7 [-31.7, -17.7] Holm p=0.0000
+  dk_times_ahead: 31.8 vs 18.7, diff +13.0 [+6.8, +19.2] Holm p=0.0001
+  sampling areas as clusters, worse_off: diff +4.7 SE 3.0 p=0.1266
+  sampling areas as clusters, better_off: diff -9.2 SE 3.1 p=0.0038
+  sampling areas as clusters, very_insecure: diff +10.9 SE 2.2 p=0.0000
+  sampling areas as clusters, good_times_ahead: diff -24.7 SE 4.0 p=0.0000
+  sampling areas as clusters, dk_times_ahead: diff +13.0 SE 4.1 p=0.0022
+  income under $2,000, good_times_ahead: 29.7 vs 51.3, diff -21.5 [-31.3, -11.7] p=0.0000 n=294/179
+  income under $2,000, very_insecure: 22.7 vs 10.6, diff +12.1 [+5.1, +19.0] p=0.0007 n=323/186
+  income $2,000-3,999, good_times_ahead: 29.8 vs 56.9, diff -27.2 [-38.8, -15.5] p=0.0000 n=155/149
+  income $2,000-3,999, very_insecure: 11.4 vs 3.5, diff +7.9 [+1.7, +14.2] p=0.0136 n=171/153
+  income $4,000 and over, good_times_ahead: 43.4 vs 67.5, diff -24.1 [-44.1, -4.0] p=0.0203 n=55/60
+  income $4,000 and over, very_insecure: 3.0 vs 3.4, diff -0.4 [-7.1, +6.3] p=0.9075 n=58/63
+
+21. MARRIED COUPLES ONLY: wives answering against husbands answering, units headed by a married man
+  wife answered (units with an answer on times ahead): 18.8% weighted, 419 of 2290
+  good_times_ahead: 38.1 vs 45.5, diff -7.4 [-12.9, -1.9] p=0.0090 n=419/1871
+  bad_times_ahead: 18.4 vs 19.4, diff -0.9 [-5.4, +3.5] p=0.6778 n=419/1871
+  dk_times_ahead: 25.4 vs 17.2, diff +8.1 [+3.2, +13.1] p=0.0012 n=419/1871
+  any_dk: 29.1 vs 20.5, diff +8.6 [+3.3, +13.9] p=0.0014 n=397/1790
+  dk_own_income: 36.1 vs 26.6, diff +9.5 [+4.0, +15.0] p=0.0007 n=426/1667
+  fed_optimist: 24.7 vs 33.4, diff -8.8 [-13.9, -3.6] p=0.0009 n=395/1545
+  very_insecure: 13.9 vs 11.4, diff +2.6 [-1.3, +6.4] p=0.1891 n=454/1977
+  insecure: 39.8 vs 37.4, diff +2.3 [-3.1, +7.7] p=0.3972 n=454/1977
+  worse_off: 31.6 vs 35.4, diff -3.8 [-8.9, +1.4] p=0.1507 n=454/2012
+  good_of_opinion: 51.0 vs 54.9, diff -3.9 [-10.4, +2.6] p=0.2378 n=320/1549
+  bad_of_opinion: 24.7 vs 23.4, diff +1.3 [-4.3, +6.9] p=0.6488 n=320/1549
+  Holm correction (four measures): good_times_ahead adjusted p=0.0270; dk_times_ahead adjusted p=0.0048; very_insecure adjusted p=0.3014; worse_off adjusted p=0.3014
+  sampling areas as clusters, good_times_ahead: diff -7.4 SE 2.8 p=0.0115
+  sampling areas as clusters, dk_times_ahead: diff +8.1 SE 2.3 p=0.0007
+  sampling areas as clusters, very_insecure: diff +2.6 SE 2.3 p=0.2765
+  sampling areas as clusters, worse_off: diff -3.8 SE 3.0 p=0.2151
+  sampling areas as clusters, dk_own_income: diff +9.5 SE 2.9 p=0.0019
+  wife answered, by inc3: $2,000-3,999: 19% (n=951); $4,000 and over: 19% (n=988); under $2,000: 19% (n=514)
+  wife answered, by occupation_group: farm laborers: 23% (n=13); farm operators: 7% (n=353); managers and officials: 17% (n=137); not ascertained: 43% (n=7); professional and semi-professional: 21% (n=192); retired: 17% (n=128); self-employed businessmen and artisans: 15% (n=275); skilled or semi-skilled: 23% (n=722); students, housewives, protective service: 19% (n=76); unemployed: 19% (n=115); unskilled: 28% (n=209); white collar (clerical and sales): 15% (n=255)
+
+22. CHECKS BEHIND THE EXPLANATIONS
+  a. feeling insecure, by whether the respondent could say what the unit would earn (married couples)
+     wives, very_insecure: could not say 19.3 (n=141) vs could say 10.2 (n=282), diff +9.1 [+1.3, +17.0] p=0.0236
+     wives, insecure: could not say 48.9 (n=141) vs could say 34.5 (n=282), diff +14.4 [+3.7, +25.0] p=0.0085
+     husbands, very_insecure: could not say 18.7 (n=419) vs could say 9.0 (n=1210), diff +9.7 [+5.2, +14.3] p=0.0000
+     husbands, insecure: could not say 52.1 (n=419) vs could say 33.1 (n=1210), diff +19.0 [+13.1, +24.9] p=0.0000
+  b. unmarried heads by age: women heads against unmarried men
+     under 35 (34% of the women, 56% of the men), good times: 39.3 vs 62.6, diff -23.3 [-34.0, -12.6] p=0.0000 n=169/220
+     35-54 (32% of the women, 21% of the men), good times: 23.2 vs 51.0, diff -27.7 [-41.5, -14.0] p=0.0001 n=163/80
+     55 and over (32% of the women, 23% of the men), good times: 29.9 vs 44.5, diff -14.7 [-28.6, -0.7] p=0.0403 n=169/85
+
+23. CHECKS ON THE ASSUMPTIONS OF THE MODELS
+  a. thin cells: married women heads 31; women heads' units where a man answered 10
+  b. regressions with sampling areas as clusters
+     sampling areas: 66
+     good_times_ahead, sex of head: female OR 0.43 [0.31, 0.60] p=0.0000 (35 terms, 1406 cases of the outcome in 3194 units)
+     good_times_ahead, head and respondent: female OR 0.67 [0.45, 0.98] p=0.0460; woman_answered OR 0.64 [0.51, 0.81] p=0.0007 (36 terms, 1405 cases of the outcome in 3190 units)
+     any_dk, sex of head: female OR 2.22 [1.42, 3.46] p=0.0014 (35 terms, 729 cases of the outcome in 3046 units)
+     any_dk, head and respondent: female OR 1.39 [0.78, 2.46] p=0.2714; woman_answered OR 1.65 [1.26, 2.15] p=0.0010 (36 terms, 726 cases of the outcome in 3042 units)
+     very_insecure, sex of head: female OR 2.97 [1.81, 4.88] p=0.0002 (35 terms, 392 cases of the outcome in 3394 units)
+     very_insecure, head and respondent: female OR 2.51 [1.29, 4.88] p=0.0107; woman_answered OR 1.21 [0.81, 1.81] p=0.3685 (36 terms, 391 cases of the outcome in 3390 units)
+  c. the same models inside one marital group
+     good_times_ahead, unmarried heads only: female OR 0.46 [0.32, 0.67] p=0.0001 (34 terms, 375 cases of the outcome in 893 units)
+     good_times_ahead, married couples only: woman_answered OR 0.68 [0.53, 0.86] p=0.0017 (34 terms, 1023 cases of the outcome in 2272 units)
+     any_dk, unmarried heads only: female OR 2.15 [1.36, 3.40] p=0.0012 (34 terms, 245 cases of the outcome in 850 units)
+     any_dk, married couples only: woman_answered OR 1.66 [1.25, 2.19] p=0.0004 (34 terms, 472 cases of the outcome in 2169 units)
+     very_insecure, unmarried heads only: female OR 2.85 [1.53, 5.32] p=0.0010 (34 terms, 120 cases of the outcome in 953 units)
+     very_insecure, married couples only: woman_answered OR 1.20 [0.84, 1.71] p=0.3170 (34 terms, 259 cases of the outcome in 2410 units)
+  d. worst case for missing answers on times ahead (% expecting good times, all units in the denominator)
+     heads: women if every missing answer were 'good times' 39.3; men if none were 42.2
+     couples: women if every missing answer were 'good times' 43.3; men if none were 41.9
+  e. does the gap between women and men heads change with savings? (difference between gaps)
+     very_insecure: gap with no savings minus gap with $1-499: +8.1 SE 5.4 p=0.133
+     very_insecure: gap with no savings minus gap with $500 or more: +9.8 SE 4.8 p=0.041
+     good_times_ahead: gap with no savings minus gap with $1-499: -0.6 SE 6.6 p=0.930
+     good_times_ahead: gap with no savings minus gap with $500 or more: +6.2 SE 5.7 p=0.278
+     very_insecure: gap with no savings minus gap with $1-499: +8.1 SE 5.4 p=0.134 (areas as clusters)
+     very_insecure: gap with no savings minus gap with $500 or more: +9.8 SE 5.4 p=0.069 (areas as clusters)
+     good_times_ahead: gap with no savings minus gap with $1-499: -0.6 SE 7.1 p=0.935 (areas as clusters)
+     good_times_ahead: gap with no savings minus gap with $500 or more: +6.2 SE 6.6 p=0.350 (areas as clusters)
+  f. couples without the 34 interviews where husband and wife answered together
+     good_times_ahead: 38.0 vs 45.6 p=0.0071
+     dk_times_ahead: 25.5 vs 17.1 p=0.0009

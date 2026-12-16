@@ -1,6 +1,7 @@
 """
-Whose optimism?  Consumer attitudes in the 1950 Survey of Consumer Finances by race and by
-sex of the head of the spending unit.
+Whose optimism?  Consumer attitudes in the 1950 Survey of Consumer Finances by sex of the
+head of the spending unit and of the person who answered.  Race is used only as a control
+in the regressions.
 
     python3 clean_scf1950.py        # raw card images -> clean/
     python3 analysis_attitudes.py   # -> output/attitudes/*.csv and report.txt
@@ -83,6 +84,7 @@ def prepare():
     # expected to hold or rise (non-farm units with both answers ascertained)
     inc_ok = ind(d.income_expected_year_ahead, ["will make more", "about the same"], farm)
     d["fed_optimist"] = (d["good_times_ahead"] * inc_ok)
+    # any_dk: "don't know" to at least one of three questions (times ahead, prices in 1950, times now)
     d["dk_count"] = d[["dk_times_ahead", "dk_prices", "dk_times_now"]].sum(axis=1, min_count=3)
     d["any_dk"] = (d["dk_count"] > 0).astype(float).where(d["dk_count"].notna())
     rs = d["sex_respondent"].where(d["sex_respondent"].isin(["male", "female"]))
@@ -93,7 +95,6 @@ def prepare():
     d["head_self_answered"] = np.where(d.sex2 == "female", "female", np.where((d.sex2 == "male") & (rs == "male"), "male", None))
     # C: women respondents only: "female" = woman heads her own unit, "male" = wife in a male-headed unit
     d["women_resp_by_head"] = np.where(rs == "female", d.sex2, None)
-    d["white_male_head"] = ((d.race2 == "white") & (d.sex2 == "male")).astype(float).where(d.race2.notna() & d.sex2.notna())
     return d
 
 
@@ -176,7 +177,7 @@ CONTROLS = [("income_1949_class", "$2,000-2,999"), ("age_head", "35-44"),
 def models(sample, d, outcomes):
     rows = []
     for yv in outcomes:
-        for name, xs in [("M1 race + sex", ["black", "female"]),
+        for name, xs in [("M1 sex, race held constant", ["black", "female"]),
                          ("M2 + income, age, occupation, place, marital", ["black", "female"] +
                           [svy.Cat(c, ref=r) for c, r in CONTROLS])]:
             try:
@@ -187,7 +188,7 @@ def models(sample, d, outcomes):
             tab = m.to_polars().to_pandas()
             pcol = next((c for c in tab.columns if c.lower() in ("p_value", "pvalue", "p")), None)
             nobs = getattr(m.stats, "n", None)
-            for term in ("black", "female"):
+            for term in ("female",):
                 r = tab[tab.term == term]
                 if r.empty:
                     continue
@@ -201,7 +202,7 @@ def models(sample, d, outcomes):
 
 
 def adjusted_gap(sample, d, yv):
-    """Average adjusted difference in probability (black - white, female - male) from M2,
+    """Average adjusted difference in probability (female - male) from M2,
     by prediction at observed covariates with the group switched (weights from the survey)."""
     xs = ["black", "female"] + [svy.Cat(c, ref=r) for c, r in CONTROLS]
     m = sample.glm.fit(yv, x=xs, family="binomial", drop_nulls=True)
@@ -214,8 +215,7 @@ def adjusted_gap(sample, d, yv):
             if key in tab.index:
                 eta = eta + tab[key] * (use[c] == lvl).to_numpy()
     out = {}
-    for term in ("black", "female"):
-        other = "female" if term == "black" else "black"
+    for term, other in (("female", "black"),):
         base = eta + tab[other] * use[other].to_numpy()
         p1 = 1 / (1 + np.exp(-(base + tab[term])))
         p0 = 1 / (1 + np.exp(-base))
@@ -240,29 +240,9 @@ def main():
         say(f"  {yv:22s} {100*e['est']:5.1f} ({100*e['se']:.1f})  n={int(d[yv].notna().sum())}")
     pd.DataFrame(rows).to_csv(f"{OUT}/1_overall.csv", index=False)
 
-    # 2. race
-    allg = []
-    g = gaps(s, d, "race2", "black", "white", OUTCOMES)
-    g["p_holm"] = np.nan
-    hl = g.outcome.isin(HEADLINE)
-    g.loc[hl, "p_holm"] = holm(g.loc[hl, "p"])
-    show(g, "black", "white", "2. RACE: black minus white, all incomes")
-    say("  Holm-adjusted p (9 headline outcomes): " +
-        ", ".join(f"{r.outcome} {r.p_holm:.3f}" for _, r in g[hl].iterrows()))
-    allg.append(g)
-    # the coding check described in the technical paper: "don't know" and "not ascertained" pooled
-    gp = gaps(s, d, "race2", "black", "white", ["dk_or_na_times_ahead"]).iloc[0]
     na = d.times_next_12_months == "not ascertained"
-    say(f"  Coding check, 'don't know' OR 'not ascertained' on times ahead: black {gp.pct_black:.1f}, "
-        f"white {gp.pct_white:.1f}, diff {gp.diff_pts:+.1f}, p = {gp.p:.4f}",
-        f"  'Not ascertained' on times ahead, all units: {100 * np.average(na, weights=d.weight):.1f}% weighted, "
+    say(f"  'Not ascertained' on times ahead, all units: {100 * np.average(na, weights=d.weight):.1f}% weighted, "
         f"{100 * na.mean():.1f}% unweighted")
-    for band in ["under $2,000", "$2,000-3,999"]:
-        gb = gaps(s, d, "race2", "black", "white", OUTCOMES, where=svy.col("inc3") == band,
-                  mask=d.inc3 == band, label=band)
-        show(gb, "black", "white", f"   RACE within 1949 income {band}")
-        allg.append(gb)
-    pd.concat(allg).to_csv(f"{OUT}/2_race_gaps.csv", index=False)
 
     # 3. sex of head
     allg = []
@@ -285,8 +265,8 @@ def main():
     pd.concat(allg).to_csv(f"{OUT}/3_sex_gaps.csv", index=False)
 
     # 4. models
-    say("", "4. LOGISTIC REGRESSIONS (svy GLM, binomial).  Odds ratios for black (vs white) and",
-        "   female head (vs male).  M2 adds income class, age, occupation group, size of place, marital status.")
+    say("", "4. LOGISTIC REGRESSIONS (svy GLM, binomial).  Odds ratios for female head (vs male),",
+        "   holding race constant.  M2 adds income class, age, occupation group, size of place, marital status.")
     mt = models(s, d, HEADLINE + ["insecure"])
     mt.to_csv(f"{OUT}/4_models.csv", index=False)
     for yv in mt.outcome.unique():
@@ -298,43 +278,11 @@ def main():
     for yv in HEADLINE + ["insecure"]:
         try:
             a = adjusted_gap(s, d, yv)
-            adj.append(dict(outcome=yv, black_minus_white=a["black"], female_minus_male=a["female"]))
-            say(f"     {yv:22s} black-white {a['black']:+5.1f}   female-male {a['female']:+5.1f}")
+            adj.append(dict(outcome=yv, female_minus_male=a["female"]))
+            say(f"     {yv:22s} female-male {a['female']:+5.1f}")
         except Exception as e:  # noqa: BLE001
             say(f"     {yv}: failed ({e})")
     pd.DataFrame(adj).to_csv(f"{OUT}/4_adjusted_gaps.csv", index=False)
-
-    # 5. who the optimists were
-    say("", "5. WHO THE 'OPTIMISTIC CONSUMER' WAS",
-        "   Share of each group of answers that came from white, male-headed spending units.")
-    rows = []
-    e = s.estimation.mean("white_male_head", drop_nulls=True).to_polars().to_dicts()[0]
-    say(f"  all spending units                      {100*e['est']:5.1f} ({100*e['se']:.1f})")
-    rows.append(dict(group="all spending units", pct_white_male=100 * e["est"], se=100 * e["se"]))
-    for yv, lab in [("fed_optimist", "optimists (good times + income holds/rises)"),
-                    ("good_times_ahead", "expect good times"), ("better_off", "better off than a year ago"),
-                    ("plans_durable", "plan a durable purchase"), ("dk_times_ahead", "don't know about times ahead"),
-                    ("very_insecure", "very insecure"), ("worse_off", "worse off")]:
-        e = s.estimation.mean("white_male_head", where=svy.col(yv) == 1, drop_nulls=True).to_polars().to_dicts()[0]
-        say(f"  {lab:40s}{100*e['est']:5.1f} ({100*e['se']:.1f})")
-        rows.append(dict(group=lab, pct_white_male=100 * e["est"], se=100 * e["se"]))
-    pd.DataFrame(rows).to_csv(f"{OUT}/5_composition.csv", index=False)
-
-    # 6. four groups
-    say("", "6. RACE BY SEX OF HEAD (weighted %, unweighted n)")
-    d["rs"] = np.where(d.race2.notna() & d.sex2.notna(), d.race2.astype(str) + ", " + d.sex2.astype(str) + " head", None)
-    s2 = _sample(d, "weight")
-    rows = []
-    for yv in HEADLINE:
-        t = s2.estimation.mean(yv, by="rs", drop_nulls=True).to_polars().to_pandas()
-        keycol = "rs" if "rs" in t.columns else [c for c in t.columns if c not in ("est", "se")][0]
-        line = f"  {yv:22s}"
-        for _, r in t.iterrows():
-            n = int(((d.rs == r[keycol]) & d[yv].notna()).sum())
-            rows.append(dict(outcome=yv, group=r[keycol], pct=100 * r.est, se=100 * r.se, n=n))
-            line += f" | {r[keycol]}: {100*r.est:4.1f} ({100*r.se:.1f}) n={n}"
-        say(line)
-    pd.DataFrame(rows).to_csv(f"{OUT}/6_race_by_sex.csv", index=False)
 
     # 7. clustering sensitivity
     say("", "7. SENSITIVITY: same headline tests with the sample point as a cluster (66 points).",
@@ -342,7 +290,7 @@ def main():
     scf_survey.CLUSTERED = True
     sc = _sample(d, "weight")
     rows = []
-    for grp, a, b in [("race2", "black", "white"), ("sex2", "female", "male")]:
+    for grp, a, b in [("sex2", "female", "male")]:
         gc = gaps(sc, d, grp, a, b, HEADLINE, label="clustered")
         for _, r in gc.iterrows():
             rows.append(dict(group=grp, outcome=r.outcome, diff_pts=r.diff_pts, se_clustered=r.se_diff, p_clustered=r.p))

@@ -22,10 +22,11 @@ weights punched on the cards and ignore cluster effects, i.e. a weights-only des
 
 This reproduces the lab's expected output (mean income $3,308.41, SE 59.55, n = 3,479).
 
-The 1950 survey was in fact an area probability sample (66 sample points), and the first two
-digits of the sample book number identify the sample point.  That is kept as the `psu` column, and
+The 1950 survey was in fact an area probability sample (66 sampling areas), and the first two
+digits of the sample book number identify the area, with the biggest cities split over several
+numbers (see SAME_AREA).  The area is kept as the `psu` column, and
 `CLUSTERED = True` below switches every sample to svy.Design(wgt=..., psu="psu").  Clustering
-roughly doubles the standard error of mean income (about $109 instead of $60); point estimates do
+roughly doubles the standard error of mean income (about $116 instead of $60); point estimates do
 not change.  The default follows the course, and the paper should say so.
 
 Three units of analysis, three weights:
@@ -45,9 +46,19 @@ IN_SCOPE = svy.col("in_scope") == 1
 CLUSTERED = False   # course rule: weights only.  True = also cluster on the sample point.
 
 
+# The codebook gives the largest cities several book-number blocks.  Counting each metropolitan
+# area once turns the 73 blocks into the 66 sampling areas the Federal Reserve Bulletin reports.
+SAME_AREA = {"04": "03",                                       # Chicago
+             "07": "06",                                       # Detroit
+             "09": "08",                                       # Los Angeles
+             "11": "10", "12": "10", "13": "10", "14": "10"}   # New York and suburbs
+NO_AREA = "99"     # one record has no sampling area; it is left out when clustering
+
+
 def _frame(labeled=False):
     df = load(labeled=labeled)
-    df["psu"] = load()["sample_book_number"].str[:2].values if labeled else df["sample_book_number"].str[:2]
+    book = load()["sample_book_number"].str[:2].values if labeled else df["sample_book_number"].str[:2].values
+    df["psu"] = [SAME_AREA.get(b, b) for b in book]
     # The 32 negative incomes have no amount punched.  The published 1950 tables put them in the
     # bottom bracket, so this column counts them as $0 instead of dropping them.
     neg = df["income_1949_status"] == "negative"
@@ -56,6 +67,8 @@ def _frame(labeled=False):
 
 
 def _sample(df, weight):
+    if CLUSTERED:
+        df = df[df["psu"] != NO_AREA]
     design = svy.Design(wgt=weight, psu="psu") if CLUSTERED else svy.Design(wgt=weight)
     return svy.Sample(pl.from_pandas(df), design)
 

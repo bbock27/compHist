@@ -84,6 +84,7 @@ def prepare():
     # expected to hold or rise (non-farm units with both answers ascertained)
     inc_ok = ind(d.income_expected_year_ahead, ["will make more", "about the same"], farm)
     d["fed_optimist"] = (d["good_times_ahead"] * inc_ok)
+    # any_dk: "don't know" to at least one of three questions (times ahead, prices in 1950, times now)
     d["dk_count"] = d[["dk_times_ahead", "dk_prices", "dk_times_now"]].sum(axis=1, min_count=3)
     d["any_dk"] = (d["dk_count"] > 0).astype(float).where(d["dk_count"].notna())
     rs = d["sex_respondent"].where(d["sex_respondent"].isin(["male", "female"]))
